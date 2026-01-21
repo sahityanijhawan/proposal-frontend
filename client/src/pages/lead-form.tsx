@@ -450,11 +450,11 @@ export default function LeadForm() {
         
         // Mock success
         setIsSuccess(true);
-        toast({
+        /* toast({
           title: "Proposal Submitted",
           description: "Your solar proposal request has been sent successfully.",
           variant: "default",
-        });
+        }); */
         
         window.scrollTo(0, 0);
     } catch (error) {
@@ -475,7 +475,7 @@ export default function LeadForm() {
       {isSuccess && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           {/* Backdrop */}
-          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setIsSuccess(false)} />
+          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
           
           {/* Dialog Content */}
           <div className="relative z-50 w-full max-w-md bg-white rounded-lg shadow-xl p-6 mx-4 animate-in fade-in zoom-in-95 duration-200">

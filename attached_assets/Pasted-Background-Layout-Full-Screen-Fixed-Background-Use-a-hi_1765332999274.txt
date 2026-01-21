@@ -1,0 +1,114 @@
+Background & Layout
+Full-Screen Fixed Background:
+
+Use a high-quality solar/house background image as a fixed, full-screen background
+Apply a dark blue transparent overlay: rgba(0,43,109,0.85) (85% opacity #002B6D)
+Both layers: fixed inset-0 bg-cover bg-center bg-no-repeat
+Z-index: z-0 (behind all content)
+Form Container (Card):
+
+Max width: 900px
+Background color: #fdfaf4 (warm cream/beige)
+Top/bottom margins: 90px each
+Side padding: p-4 (responsive, 16px on mobile)
+Shadow: shadow-2xl (strong drop shadow for depth)
+Border: None
+Z-index: z-10 (above background)
+Positioned: Center of screen using flexbox
+Header Section
+Main Title:
+
+Text: "Credit Application" (or relevant form name)
+Size: text-3xl (48px)
+Weight: font-bold
+Color: #002B6D (dark blue)
+Alignment: Center
+Bottom padding: pb-2 (8px)
+Form Content Structure
+Main Form Padding:
+
+Desktop: p-10 (40px all sides)
+Mobile: p-6 (24px all sides) with md: breakpoint
+Section Spacing:
+
+Between major sections: space-y-8 (32px vertical gap)
+Within sections: space-y-4 (16px between fields)
+Section Headers
+Style:
+
+Size: text-lg (18px)
+Weight: font-semibold
+Color: #002B6D (dark blue)
+Bottom border: border-b pb-2 (1px border with 8px padding below)
+Grid Layouts
+Three-Column Layout (for name fields, etc):
+
+Desktop: grid grid-cols-3 gap-4
+Mobile: grid grid-cols-1 gap-4
+Responsive breakpoint: md:
+Two-Column Layout (for paired fields):
+
+Desktop: grid grid-cols-2 gap-4
+Mobile: grid grid-cols-1 gap-4
+Responsive breakpoint: md:
+Gap between fields: gap-4 (16px)
+
+Form Fields & Labels
+Label Styling:
+
+Color: #002B6D (dark blue) - set globally
+Required indicator: Red asterisk * after text
+Asterisk styling: after:content-['*'] after:ml-0.5 after:text-red-500
+Input Fields:
+
+Standard form inputs with placeholder text
+Default border and focus states
+Full width within grid cells
+Error Messages:
+
+Color: #ef4444 (red)
+Display below field on validation failure
+Special Sections
+Certification/Acknowledgment Section:
+
+Background: #e6f0ff (light blue)
+Padding: p-4 (16px all sides)
+Rounded corners: rounded-md (8px)
+Border: border (1px solid)
+Spacing: space-y-4 (16px between items)
+Section Header (within certification):
+
+Color: #10305f (darker blue)
+Size: text-lg
+Weight: font-semibold
+Checkbox Fields:
+
+Layout: Horizontal (flex flex-row items-start)
+Spacing: space-x-3 (12px between checkbox and label)
+Label text: text-sm font-normal text-gray-600
+Checkbox positioned to the left of label
+Color Palette
+Element	Color	Usage
+Form background	#fdfaf4	Card container
+Labels & headers	#002B6D	All form labels and section headers
+Certification section	#e6f0ff	Acknowledgment/certification background
+Certification header	#10305f	Dark blue for certification section title
+Overlay	rgba(0,43,109,0.85)	Background overlay
+Required asterisk	#ef4444	Red asterisks
+Error text	#ef4444	Validation error messages
+Checkbox label text	#4b5563	Gray text in checkboxes
+Typography
+Font family: Inter (sans-serif)
+Base size: 18px
+Rendering: Antialiased (antialiased)
+Text Sizes:
+
+Small text (labels, hints): text-sm (14px)
+Section headers: text-lg (18px)
+Main title: text-3xl (48px)
+Responsive Behavior
+Mobile-first approach
+Single-column layout on mobile
+Multi-column grids activate at md: breakpoint (768px)
+Side padding adjusts with p-4 vs md:p-10
+All widths set to w-full with max-w-[900px] constraint

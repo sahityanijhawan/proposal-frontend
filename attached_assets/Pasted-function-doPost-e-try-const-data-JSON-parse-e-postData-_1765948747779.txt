@@ -1,0 +1,166 @@
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    const folderId = "11WYcUIUL3JfYy85sRE7ZPq9QmbLdnyBX"; // Optional: Specify a Drive Folder ID
+    
+    // 1. Save to Sheets
+    const timestamp = new Date();
+    const row = [
+      timestamp,
+      data.firstName,
+      data.lastName,
+      data.energyConsultant,
+      data.consultantPhone,
+      data.consultantEmail,
+      data.proposalLink,
+      Array.isArray(data.revisions) ? data.revisions.join(", ") : data.revisions,
+      data.priceMatch,
+      data.additionalNotes
+    ];
+    
+    // BACKEND CHECKLIST ITEM 3: Push all existing files into a single array
+    // We look for keys proof1 through proof6 as requested
+    const fileFields = ['proof1', 'proof2', 'proof3', 'proof4', 'proof5', 'proof6'];
+    const uploadedFiles = [];
+    
+    // Helper to get folder
+    let folder;
+    if (folderId && folderId !== "Y11WYcUIUL3JfYy85sRE7ZPq9QmbLdnyBX") {
+      folder = DriveApp.getFolderById(folderId);
+    } else {
+      folder = DriveApp.getRootFolder();
+    }
+    
+    // BACKEND CHECKLIST ITEM 4: Loop through array and upload each file
+    fileFields.forEach(field => {
+      // BACKEND CHECKLIST ITEM 1 & 2: Inspect and extract
+      if (data[field] && data[field].base64) {
+        try {
+          // Decode Base64 (remove data:image/png;base64, prefix if present)
+          const base64Data = data[field].base64.split(',')[1] || data[field].base64;
+          const blob = Utilities.newBlob(
+            Utilities.base64Decode(base64Data), 
+            data[field].type, 
+            data[field].name
+          );
+          
+          const file = folder.createFile(blob);
+          file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+          
+          // BACKEND CHECKLIST ITEM 5: Collect all generated URLs
+          uploadedFiles.push({
+            name: data[field].name,
+            url: file.getUrl()
+          });
+          
+          // Add file URL to sheet row (append to end)
+          row.push(file.getUrl());
+        } catch (fileErr) {
+          console.error("Error saving file: " + field, fileErr);
+          row.push("Error saving file");
+        }
+      } else {
+        row.push(""); // Empty column if no file
+      }
+    });
+    
+    sheet.appendRow(row);
+    
+    // 2. Send to Google Chat
+    if (data.webhookUrl) {
+      // BACKEND CHECKLIST ITEM 6: Format Google Chat message
+      let fileLinksContent = "None";
+      
+      if (uploadedFiles.length > 0) {
+        // Format as requested: 
+        // 📎 Proof Files Uploaded:
+        // 1. <link>
+        // 2. <link>
+        fileLinksContent = "<b>📎 Proof Files Uploaded:</b><br>" + 
+          uploadedFiles.map((f, index) => `${index + 1}. <a href="${f.url}">${f.name}</a>`).join("<br>");
+      }
+
+      const cards = [{
+        "header": {
+          "title": "Proposal Revision Request",
+          "subtitle": `${data.firstName} ${data.lastName}`,
+          "imageUrl": "https://www.gstatic.com/images/icons/material/system/2x/assignment_ind_black_48dp.png"
+        },
+        "sections": [
+          {
+            "widgets": [
+              {
+                "keyValue": {
+                  "topLabel": "Energy Consultant",
+                  "content": data.energyConsultant
+                }
+              },
+              {
+                "keyValue": {
+                  "topLabel": "Contact",
+                  "content": `${data.consultantPhone} | ${data.consultantEmail}`
+                }
+              },
+              {
+                "keyValue": {
+                  "topLabel": "Previous Proposal",
+                  "content": data.proposalLink,
+                  "button": {
+                    "textButton": {
+                      "text": "OPEN LINK",
+                      "onClick": {
+                        "openLink": {
+                          "url": data.proposalLink
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "keyValue": {
+                  "topLabel": "Revisions Needed",
+                  "content": Array.isArray(data.revisions) ? data.revisions.join(", ") : (data.revisions || "None")
+                }
+              },
+              {
+                "keyValue": {
+                  "topLabel": "Price Match",
+                  "content": data.priceMatch === 'yes' ? "YES" : "No"
+                }
+              },
+              {
+                "keyValue": {
+                  "topLabel": "Attached Proofs",
+                  "content": fileLinksContent,
+                  "contentMultiline": true
+                }
+              },
+               {
+                "keyValue": {
+                  "topLabel": "Notes",
+                  "content": data.additionalNotes || "None",
+                  "contentMultiline": true
+                }
+              }
+            ]
+          }
+        ]
+      }];
+
+      const payload = { "cards": cards };
+      
+      UrlFetchApp.fetch(data.webhookUrl, {
+        method: 'post',
+        headers: {'Content-Type': 'application/json; charset=UTF-8'},
+        payload: JSON.stringify(payload)
+      });
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ 'status': 'success' })).setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({ 'status': 'error', 'message': error.toString() })).setMimeType(ContentService.MimeType.JSON);
+  }
+}

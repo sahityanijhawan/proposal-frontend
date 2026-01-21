@@ -1,0 +1,23 @@
+DEPLOYMENT INSTRUCTIONS FOR HOSTINGER
+
+1. Upload Files
+   - Extract the contents of 'deployment.zip' to your computer
+   - Upload all extracted files to your 'public_html' folder using File Manager or FTP
+   - IMPORTANT: Make sure 'submit-lead.php', 'view-leads.php' and 'index.html' are in the root of 'public_html'
+
+2. Permissions (IMPORTANT)
+   - The system will automatically create an 'uploads' folder for customer files
+   - Ensure your 'public_html' folder has write permissions (usually 755 or 777) so the script can create this folder and save the 'leads_database.json' file
+
+3. Verify Installation
+   - Visit your website URL (e.g., proposal.lytesolar.com) to see the form
+   - Visit /view-leads.php to access the dashboard (Password: solar)
+
+4. Troubleshooting
+   - If uploads fail, manually create an 'uploads' folder in 'public_html' and set permissions to 777
+   - If leads don't save, manually create a 'leads_database.json' file with content "[]" (empty array) and set permissions to 777
+
+NOTE: This deployment includes a standalone PHP backend integration.
+- 'submit-lead.php': Handles form submissions and file uploads
+- 'view-leads.php': Dashboard to view leads and download files
+- 'leads_database.json': Will be created automatically to store data

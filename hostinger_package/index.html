@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+
+    <meta property="og:title" content="Solar Proposal Lead Form" />
+    <meta property="og:description" content="Submit a new solar proposal request." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://22655764-5ddd-4986-8d5c-172d790abdcc-00-3u2qeqwt5nzz3.janeway.replit.dev/opengraph.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@replit" />
+    <meta name="twitter:title" content="Solar Proposal Lead Form" />
+    <meta name="twitter:description" content="Submit a new solar proposal request." />
+    <meta name="twitter:image" content="https://22655764-5ddd-4986-8d5c-172d790abdcc-00-3u2qeqwt5nzz3.janeway.replit.dev/opengraph.jpg" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Google Maps Placeholder Script - Uses env var if available -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCDM1j8iGe2Otbhj2Xs7Ru0I51QsmsIbVE&libraries=places&callback=initMap" async defer></script>
+    <script type="module" crossorigin src="/assets/index-CTPbiHY6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BO0RQhIY.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Fallback/Placeholder for map initialization if API key is missing or fails
+      window.initMap = function() {
+        console.log("Google Maps API loaded (or placeholder initialized).");
+        window.googleMapsLoaded = true;
+        // Dispatch event so React components know map is ready
+        window.dispatchEvent(new Event("google-maps-loaded"));
+      };
+    </script>
+  </body>
+</html>

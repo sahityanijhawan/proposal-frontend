@@ -1,0 +1,173 @@
+You are building a small lead form system.
+
+I need TWO main pieces:
+
+------------------------------------------------
+SECTION A — HTML FORM (FRONTEND)
+------------------------------------------------
+
+Build a responsive HTML page with Bootstrap that contains a form with these fields:
+
+1. First Name (required)
+   - Label: "First Name"
+   - Input: text
+   - name="first_name"
+
+2. Last Name (required)
+   - Label: "Last Name"
+   - Input: text
+   - name="last_name"
+
+3. Phone Number (required)
+   - Label: "Phone Number"
+   - Input: text
+   - name="phone"
+
+4. Email (required)
+   - Label: "Email"
+   - Input: email
+   - name="email"
+
+5. Address (required, with Google Maps)
+   - Label: "Address"
+   - Input: text with Google Places Autocomplete
+   - name="address"
+   - Also include a Google Map with a draggable marker.
+   - When the marker moves or address changes, update hidden fields:
+     - name="address_lat"
+     - name="address_lng"
+
+6. Energy Consultant - Name (user types it)
+   - Label: "Energy Consultant Name"
+   - Input: text
+   - name="energy_consultant"
+
+7. Utility Provider
+   - Label: "Utility Provider"
+   - Input: text or select (simple text is fine)
+   - name="utility_provider"
+
+8. Rate Type
+   - Label: "Rate Type"
+   - Input: select with options:
+     - "CARE"
+     - "Non-CARE"
+   - name="rate_type"
+
+9. Average Bill - verbally agreed
+   - Label: "Average Bill (Verbally Agreed)"
+   - Input: number or text
+   - name="average_bill"
+
+10. System Add on?
+    - Label: "System Add-on?"
+    - Input: select or radio with options "Yes" and "No"
+    - name="system_addon"
+
+11. System Removal?
+    - Label: "System Removal?"
+    - Input: select or radio with options "Yes" and "No"
+    - name="system_removal"
+
+12. Usage (Bill or Usage Graph) - NOT required
+    - Label: "Usage (Bill or Usage Graph)"
+    - Input: textarea (optional)
+    - name="usage_info"
+
+13. Discount - NOT required, choose any one
+    - Label: "Discount"
+    - Input: select with options:
+      - "" (No Discount / blank)
+      - "Military"
+      - "First Responder (Law Enforcement / Fire)"
+      - "Nurse"
+      - "Teacher"
+    - name="discount_type"
+
+14. Conditional - Discount Proof (upload id) REQUIRED ONLY IF Discount is chosen
+    - Label: "Discount Proof (ID Upload)"
+    - Input: file
+    - name="discount_proof"
+    - accept images and PDF (e.g. accept=".jpg,.jpeg,.png,.pdf")
+    - Client-side logic: If `discount_type` is NOT empty, then `discount_proof` is required. Show a validation error if user tries to submit without uploading when a discount is selected.
+
+15. Proposal Notes
+    - Label: "Proposal Notes"
+    - Input: textarea
+    - name="proposal_notes"
+
+FORM REQUIREMENTS:
+
+- Use `<form method="POST" enctype="multipart/form-data">`
+- Use `action="FORM_ENDPOINT_URL"` as a placeholder (I will replace with my Apps Script Web App URL).
+- Use Bootstrap 5 for styling, put the form in a centered container.
+- Add simple client-side validation using JavaScript for:
+  - Required fields
+  - Conditional requirement for `discount_proof` when `discount_type` is selected
+- On successful submit (HTTP 200 and response text "OK"), show a success message (e.g. Bootstrap alert or `alert('Form submitted successfully')`).
+- If there is an error (non-200 or response not "OK"), show an error message.
+
+Also include the `<script>` tag to load the Google Maps JavaScript API with Places Autocomplete (use a placeholder for the API key like `YOUR_GOOGLE_MAPS_API_KEY`).
+
+The address + map behavior:
+- When the user types an address and selects a suggestion, center the map and marker.
+- When the marker is dragged, reverse-update the hidden latitude/longitude fields.
+
+------------------------------------------------
+SECTION B — GOOGLE APPS SCRIPT BACKEND
+------------------------------------------------
+
+Write a complete Google Apps Script code (for Code.gs) that defines `doPost(e)` and does the following:
+
+1. Parse all form fields from the POST request:
+   - first_name
+   - last_name
+   - phone
+   - email
+   - address
+   - address_lat
+   - address_lng
+   - energy_consultant
+   - utility_provider
+   - rate_type
+   - average_bill
+   - system_addon
+   - system_removal
+   - usage_info
+   - discount_type
+   - proposal_notes
+   - discount_proof (file upload)
+
+2. Build an email body with all of the above values in a readable format, for example:
+
+   Subject: "New Solar Proposal Form Submission"
+
+   Body (example):
+   New Proposal Submission:
+
+   First Name: ...
+   Last Name: ...
+   Phone: ...
+   Email: ...
+   Address: ...
+   Latitude: ...
+   Longitude: ...
+   Energy Consultant: ...
+   Utility Provider: ...
+   Rate Type: ...
+   Average Bill (Verbally Agreed): ...
+   System Add-on?: ...
+   System Removal?: ...
+   Usage Info: ...
+   Discount Type: ...
+   Proposal Notes: ...
+
+3. Send an email notification to a hardcoded admin email address (use a placeholder like `admin@example.com` which I will replace).
+   - Use `MailApp.sendEmail()` or `MailApp.sendEmail({ to, subject, body, attachments: [...] })`.
+
+4. If `discount_type` is NOT empty and a file was uploaded in the `discount_proof` field:
+   - Parse the multipart form data properly.
+   - Attach the uploaded file to the admin email as a file attachment.
+   - Handle images and PDFs.
+
+5. Return a plain text response `"OK"` with `ContentS

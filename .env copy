@@ -1,0 +1,3 @@
+DATABASE_URL="postgresql://postgres:password12345@localhost:5432/postgres"
+VITE_GOOGLE_API_KEY=XXXXXXXXXXXXXXXXXXXX
+VITE_API_URL=http://localhost:3000/

@@ -439,22 +439,28 @@ export default function LeadForm() {
         //     }).then(() => console.log("✓ Sent to Google Apps Script successfully")).catch(e => console.error("✗ Google Script Error:", e));
         // }
 
-        fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/submit-lead`, {
-          method: 'POST',
-          body: formData,
-        }).then((response) => console.log("✓ Sent to Node API successfully", response)).catch(e => console.error("✗ Node API Error:", e));
-
-        // --- Google Chat Webhook Integration (Independent) ---
-        // REMOVED to prevent duplicate notifications. 
-        // The Google Apps Script now handles the single source of truth for notifications.
+        // fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/submit-lead`, {
+        //   method: 'POST',
+        //   body: formData,
+        // }).then((response) => console.log("✓ Sent to Node API successfully", response)).catch(e => console.error("✗ Node API Error:", e));
         
-        // Mock success
-        setIsSuccess(true);
-        /* toast({
-          title: "Proposal Submitted",
-          description: "Your solar proposal request has been sent successfully.",
-          variant: "default",
-        }); */
+        // // Mock success
+        // setIsSuccess(true);
+        // /* toast({
+        //   title: "Proposal Submitted",
+        //   description: "Your solar proposal request has been sent successfully.",
+        //   variant: "default",
+        // }); */
+
+        const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/submit-lead`, {
+          method: 'POST',
+          body: formData, // Browser handles boundary and content-type automatically
+        });
+    
+        if (response.ok) {
+          setIsSuccess(true);
+          // toast({ title: "Success", description: "Lead and files synced successfully!" });
+        }
         
         window.scrollTo(0, 0);
     } catch (error) {
@@ -494,7 +500,8 @@ export default function LeadForm() {
                   onClick={() => {
                     setIsSuccess(false);
                     form.reset();
-                    window.scrollTo(0, 0);
+                    // window.scrollTo(0, 0);
+                    location.reload();
                   }}
                 >
                   Submit Another Request
